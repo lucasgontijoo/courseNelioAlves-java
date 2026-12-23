@@ -37,7 +37,7 @@ public class Reservation {
 
     public long duration() {
         long diff = checkout.getTime() - checkin.getTime();
-        return TimeUnit.DAYS.convert(diff, TimeUnit.MICROSECONDS);
+        return TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
     }
 
     public void updateDates(Date checkin, Date checkout) {
@@ -47,6 +47,6 @@ public class Reservation {
 
     @Override
     public String toString() {
-        return "Room " + roomNumber + ", check-in: " + sdf.format(checkin)  + ", check-out: " + sdf.format(checkout) + ", " + duration()/86400000 + " nights";
+        return "Room " + roomNumber + ", check-in: " + sdf.format(checkin)  + ", check-out: " + sdf.format(checkout) + ", " + duration() + " nights";
     }
 }
